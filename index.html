@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AURA Chrono S1 — Flagship Grade-5 Titanium Smartwatch with 14-day battery, clinical-grade biometrics, and dual-band sapphire GPS." />
+  <title>AURA Chrono S1 — Flagship Titanium Smartwatch</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070b14',
+            slateDeep: '#0d1424',
+            cyanGlow: '#22d3ee',
+            amberPulse: '#f59e0b'
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS3 Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-obsidian text-slate-100 antialiased bg-mesh">
+
+  <!-- ======================================================================
+       1. NAVIGATION BAR
+       ====================================================================== -->
+  <header id="navbar" class="navbar-glass fixed top-0 inset-x-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 navbar-flex" aria-label="Primary Navigation">
+      <!-- Brand Logo & Name -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg">
+        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="7" />
+            <polyline points="12 9 12 12 14.5 13.5" />
+            <path d="M9 2h6M9 22h6" />
+          </svg>
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="font-display text-lg font-bold tracking-tight text-white">AURA</span>
+          <span class="font-mono-spec text-[10px] uppercase tracking-[0.22em] text-cyan-400">Chrono S1</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <li><a href="#features" class="nav-link hover:text-white py-1">Features</a></li>
+        <li><a href="#benefits" class="nav-link hover:text-white py-1">Benefits</a></li>
+        <li><a href="#reviews" class="nav-link hover:text-white py-1">Reviews</a></li>
+        <li><a href="#pricing" class="nav-link hover:text-white py-1">Pricing</a></li>
+        <li><a href="#contact" class="nav-link hover:text-white py-1">Contact</a></li>
+      </ul>
+
+      <!-- Desktop CTA & Mobile Hamburger Button -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          data-open-order="AURA Chrono S1 Titanium Pro"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm btn-primary-glow"
+        >
+          Buy Now
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+          </svg>
+        </button>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-slate-700/80 bg-slate-900/70 text-slate-200 hover:text-white hover:border-cyan-400/50 transition-colors"
+        >
+          <svg id="menu-icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-slate-950/95 backdrop-blur-xl px-4 py-5">
+      <ul class="flex flex-col gap-3 text-base font-medium text-slate-200">
+        <li><a href="#features" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-cyan-400 transition-colors">Features</a></li>
+        <li><a href="#benefits" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-cyan-400 transition-colors">Benefits</a></li>
+        <li><a href="#reviews" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-cyan-400 transition-colors">Reviews</a></li>
+        <li><a href="#pricing" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-cyan-400 transition-colors">Pricing</a></li>
+        <li><a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-slate-800/70 hover:text-cyan-400 transition-colors">Contact</a></li>
+      </ul>
+      <div class="mt-4 pt-4 border-t border-slate-800/80">
+        <button
+          type="button"
+          data-open-order="AURA Chrono S1 Titanium Pro"
+          class="w-full py-3 rounded-xl text-sm btn-primary-glow"
+        >
+          Buy Now — From $349
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         2. HERO SECTION
+         ==================================================================== -->
+    <section id="hero" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-grid-pattern">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="hero-grid">
+          <!-- Left Column: Product Title, Description & CTA -->
+          <div class="space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 text-cyan-300 text-xs font-mono-spec uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 live-dot"></span>
+              Grade-5 Titanium • 14-Day Battery
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] text-white">
+              Precision Health.
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500">
+                Forged in Titanium.
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+              Meet the <strong class="text-white font-semibold">AURA Chrono S1</strong> — a next-generation smartwatch engineered with aerospace titanium, clinical-grade ECG &amp; recovery biometrics, and dual-band sapphire GPS without mandatory subscriptions.
+            </p>
+
+            <!-- Flexbox CTA Action Row -->
+            <div class="hero-actions-flex pt-1">
+              <button
+                type="button"
+                data-open-order="AURA Chrono S1 Titanium Pro"
+                class="px-7 py-3.5 rounded-full text-base btn-primary-glow inline-flex items-center gap-2.5"
+              >
+                Buy Now — $449
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </button>
+
+              <a
+                href="#features"
+                class="px-7 py-3.5 rounded-full text-base font-semibold text-slate-200 border border-slate-700 bg-slate-900/60 hover:bg-slate-800/80 hover:border-cyan-400/50 transition-all inline-flex items-center gap-2"
+              >
+                Learn More
+              </a>
+            </div>
+
+            <!-- Quick Telemetry Highlights (CSS Grid) -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg">
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-white">14 Days</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Active Battery</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-cyan-400">2,200</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Nits Sapphire OLED</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-white">100m</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Water Rated (10 ATM)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Product Studio Banner Image -->
+          <div class="relative">
+            <div class="hero-visual-frame p-3 sm:p-4">
+              <img
+                src="assets/hero-watch.jpg"
+                alt="AURA Chrono S1 brushed titanium smartwatch displaying glowing biometric rings"
+                class="w-full h-auto rounded-2xl object-cover animate-float"
+              />
+
+              <!-- Floating Live Telemetry Pill -->
+              <div class="absolute bottom-6 left-6 right-6 sm:right-auto sm:w-72 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-700/70 p-3.5 flex items-center justify-between shadow-xl">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-[11px] font-mono-spec uppercase tracking-wider text-slate-400">Readiness Score</p>
+                    <p class="text-sm font-semibold text-white">94% Optimal • 58 BPM</p>
+                  </div>
+                </div>
+                <span class="text-xs font-mono-spec text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                  LIVE
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. FEATURES SECTION (CSS Grid Cards + SVG Icons)
+         ==================================================================== -->
+    <section id="features" class="py-20 lg:py-28 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <p class="font-mono-spec text-xs uppercase tracking-[0.2em] text-cyan-400 mb-3">Core Engineering</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            Built for athletes, engineered for everyday clarity.
+          </h2>
+          <p class="text-slate-400 mt-4 text-base sm:text-lg">
+            Every sensor, material, and pixel inside AURA Chrono S1 is calibrated to eliminate battery anxiety and surface metrics that actually matter.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <article class="glass-card p-7 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.35-7-10a7 7 0 1114 0c0 5.65-7 10-7 10z" />
+                <circle cx="12" cy="11" r="2.5" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">Dual-Frequency GPS</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              L1 + L5 multi-band satellite lock cuts urban canyon and dense forest drift by up to 68%, mapping every pace split with meter-level accuracy.
+            </p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="glass-card p-7 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">Clinical ECG &amp; SpO2 Array</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              8-channel optical heart-rate array paired with titanium bezel electrodes delivers on-demand ECG, HRV trends, and nocturnal blood oxygen tracking.
+            </p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="glass-card p-7 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="7" width="18" height="10" rx="2" />
+                <path d="M22 11v2" />
+                <path d="M7 11v2M11 11v2" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">14-Day Ultra Battery</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              A dual-architecture silicon chip powers two full weeks of continuous biometrics—or 42 hours of uninterrupted multi-band GPS—on one charge.
+            </p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="glass-card p-7 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="5" />
+                <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">2,200-Nit Sapphire OLED</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Scratch-proof flat sapphire crystal shields a variable-refresh 1.5" LTPO AMOLED display that stays effortless to read under harsh midday sun.
+            </p>
+          </article>
+
+          <!-- Feature 5 -->
+          <article class="glass-card p-7 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">100m Dive &amp; Swim Rated</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              EN13319-certified depth gauge and water-temperature sensor transition seamlessly from open-water swims to recreational scuba dives up to 40m.
+            </p>
+          </article>
+
+          <!-- Feature 6 -->
+          <article class="glass-card p-7 reveal">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 4.7L19 9.5l-4.2 3.1L16 17.8 12 15l-4 2.8 1.2-5.2L5 9.5l5.1-1.8L12 3z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">On-Device AI Recovery Coach</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Synthesizes sleep stages, training load, and resting HRV locally on the watch to recommend exact daily intensity zones—privately and offline.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. BENEFITS SECTION (Unique Selling Points + Lifestyle Showcase)
+         ==================================================================== -->
+    <section id="benefits" class="py-20 lg:py-28 bg-slate-950/60 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="benefits-grid">
+          <!-- Left: Lifestyle Product Visual + Interactive Finish Selector -->
+          <div class="reveal">
+            <div class="rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/70 shadow-2xl">
+              <img
+                src="assets/watch-lifestyle.jpg"
+                alt="AURA Chrono S1 worn on an athlete's wrist during morning training"
+                class="w-full h-auto object-cover"
+              />
+
+              <!-- Interactive Case Finish Picker -->
+              <div class="p-6 border-t border-slate-800/90 bg-slate-950/80">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-mono-spec uppercase tracking-wider text-cyan-400">Finish Preview</p>
+                    <p id="selected-finish-name" class="font-display text-lg font-semibold text-white mt-0.5">
+                      Natural Brushed Titanium
+                    </p>
+                    <p id="selected-finish-desc" class="text-xs text-slate-400 mt-1">
+                      Raw Grade-5 aerospace finish with charcoal fluoroelastomer sport band.
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-3" role="group" aria-label="Select watch finish">
+                    <button
+                      type="button"
+                      data-finish="titanium"
+                      aria-label="Natural Brushed Titanium"
+                      aria-pressed="true"
+                      class="swatch-btn is-active w-8 h-8 rounded-full bg-gradient-to-br from-slate-200 to-slate-500 border border-white/40"
+                    ></button>
+                    <button
+                      type="button"
+                      data-finish="obsidian"
+                      aria-label="Obsidian Stealth DLC"
+                      aria-pressed="false"
+                      class="swatch-btn w-8 h-8 rounded-full bg-gradient-to-br from-slate-700 to-slate-950 border border-slate-500"
+                    ></button>
+                    <button
+                      type="button"
+                      data-finish="alpine"
+                      aria-label="Summit Titanium and Alpine Loop"
+                      aria-pressed="false"
+                      class="swatch-btn w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 border border-amber-300/60"
+                    ></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: How It Helps Users & Unique Selling Points -->
+          <div class="space-y-8 reveal">
+            <div>
+              <p class="font-mono-spec text-xs uppercase tracking-[0.2em] text-cyan-400 mb-3">Why Choose AURA</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+                Own your health data. Ditch the nightly charger.
+              </h2>
+              <p class="text-slate-400 mt-4 text-base sm:text-lg">
+                Most smartwatches demand daily charging and lock your recovery insights behind recurring paywalls. AURA Chrono S1 puts you back in control.
+              </p>
+            </div>
+
+            <div class="space-y-6">
+              <!-- USP 1 (Flexbox Row) -->
+              <div class="benefit-row-flex p-4 rounded-2xl border border-slate-800/90 bg-slate-900/40">
+                <span class="w-10 h-10 shrink-0 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-display text-lg font-semibold text-white">Zero Mandatory Subscriptions</h3>
+                  <p class="text-sm text-slate-400 mt-1">
+                    Full access to sleep staging, HRV readiness, ECG reports, and offline topographic maps is included for life—no monthly app fees.
+                  </p>
+                </div>
+              </div>
+
+              <!-- USP 2 (Flexbox Row) -->
+              <div class="benefit-row-flex p-4 rounded-2xl border border-slate-800/90 bg-slate-900/40">
+                <span class="w-10 h-10 shrink-0 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-display text-lg font-semibold text-white">35% Lighter Grade-5 Titanium</h3>
+                  <p class="text-sm text-slate-400 mt-1">
+                    At just 46 grams, the unibody titanium chassis disappears on your wrist during sleep and marathon sessions while resisting impacts and corrosion.
+                  </p>
+                </div>
+              </div>
+
+              <!-- USP 3 (Flexbox Row) -->
+              <div class="benefit-row-flex p-4 rounded-2xl border border-slate-800/90 bg-slate-900/40">
+                <span class="w-10 h-10 shrink-0 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-display text-lg font-semibold text-white">Universal iOS &amp; Android Sync</h3>
+                  <p class="text-sm text-slate-400 mt-1">
+                    Fast Bluetooth 5.4 sync works seamlessly across both iPhone and Android devices, plus one-tap export to Strava, Apple Health, and TrainingPeaks.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. TESTIMONIALS / REVIEWS SECTION (3-Column CSS Grid)
+         ==================================================================== -->
+    <section id="reviews" class="py-20 lg:py-28 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="font-mono-spec text-xs uppercase tracking-[0.2em] text-cyan-400 mb-3">Community Reviews</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            Trusted by 40,000+ runners, builders &amp; explorers.
+          </h2>
+          <p class="text-slate-400 mt-4 text-base">
+            4.9 / 5 average rating from verified early adopters after 90 days of daily wear.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <!-- Review 1 -->
+          <article class="glass-card p-7 flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 out of 5 stars">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+              <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                "I ran a 50K mountain trail ultra with dual-band GPS and live heart-rate zones enabled the whole time, and still finished with 64% battery left. Nothing else comes close at this weight."
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-slate-800/80">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-display font-bold text-slate-950 text-sm">
+                AK
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-white">Aarav Kulkarni</p>
+                <p class="text-xs text-slate-400">Ultra Marathoner • Bengaluru</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="glass-card p-7 flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 out of 5 stars">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+              <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                "Switching from a watch that needed charging every single night to AURA Chrono S1 completely changed how consistently I track sleep. Plus, no monthly subscription felt refreshing."
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-slate-800/80">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center font-display font-bold text-slate-950 text-sm">
+                EM
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-white">Elena Morales</p>
+                <p class="text-xs text-slate-400">Product Architect • Austin</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="glass-card p-7 flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 out of 5 stars">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+              <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                "The brushed titanium case and sapphire glass look sharp in client meetings and shrug off granite scratches on weekend climbs. Easily the cleanest smartwatch design I've worn."
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-slate-800/80">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center font-display font-bold text-slate-950 text-sm">
+                DC
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-white">Daniel Chen</p>
+                <p class="text-xs text-slate-400">Industrial Designer • Seattle</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. PRICING & CALL-TO-ACTION SECTION
+         ==================================================================== -->
+    <section id="pricing" class="py-20 lg:py-28 bg-slate-950/60 border-t border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="font-mono-spec text-xs uppercase tracking-[0.2em] text-cyan-400 mb-3">Editions &amp; Pricing</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            Choose your AURA Chrono S1.
+          </h2>
+          <p class="text-slate-400 mt-4 text-base">
+            Every edition includes a 30-day risk-free home trial, free express shipping, and lifetime app telemetry.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: Standard -->
+          <div class="glass-card p-8 flex flex-col justify-between reveal">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Standard Edition</h3>
+              <p class="text-sm text-slate-400 mt-1">Anodized Aerospace Aluminum • 44mm</p>
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="font-display text-4xl font-bold text-white">$349</span>
+                <span class="text-xs font-mono-spec text-slate-400">ONE-TIME</span>
+              </div>
+
+              <ul class="mt-7 space-y-3.5 text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  10-Day Battery &amp; Fast USB-C Puck
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  8-Channel Heart Rate, ECG &amp; SpO2
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  50m Water Resistance (5 ATM)
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  1 Fluoroelastomer Sport Band
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-order="AURA Chrono S1 Standard"
+              class="mt-8 w-full py-3.5 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-900/70 text-white hover:border-cyan-400 hover:bg-slate-800 transition-all"
+            >
+              Order Standard — $349
+            </button>
+          </div>
+
+          <!-- Tier 2: Titanium Pro (Featured) -->
+          <div class="pricing-card-featured rounded-[1.25rem] p-8 flex flex-col justify-between relative reveal">
+            <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full text-xs font-mono-spec font-semibold bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-lg">
+              MOST POPULAR
+            </span>
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Titanium Pro</h3>
+              <p class="text-sm text-cyan-300/90 mt-1">Grade-5 Titanium + Sapphire Crystal • 46mm</p>
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="font-display text-4xl font-bold text-white">$449</span>
+                <span class="text-xs font-mono-spec text-slate-400">ONE-TIME</span>
+              </div>
+
+              <ul class="mt-7 space-y-3.5 text-sm text-slate-200">
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  14-Day Ultra Battery Architecture
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  Dual-Frequency L1 + L5 Sapphire GPS
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  100m Dive Rated + Depth Gauge (10 ATM)
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  2 Included Straps (Sport + Alpine Loop)
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-order="AURA Chrono S1 Titanium Pro"
+              class="mt-8 w-full py-3.5 rounded-xl text-sm btn-primary-glow"
+            >
+              Get Titanium Pro — $449
+            </button>
+          </div>
+
+          <!-- Tier 3: Ultra Bundle -->
+          <div class="glass-card p-8 flex flex-col justify-between reveal">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Ultra Collector Bundle</h3>
+              <p class="text-sm text-slate-400 mt-1">Titanium Pro + Link Band + 3-Yr Care+</p>
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="font-display text-4xl font-bold text-white">$529</span>
+                <span class="text-xs font-mono-spec text-slate-400">SAVE $70</span>
+              </div>
+
+              <ul class="mt-7 space-y-3.5 text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  Everything in Titanium Pro Edition
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  Brushed Titanium Dress Link Bracelet
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  Dual-Device Travel Mag-Dock Included
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  3-Year Accidental Damage Protection
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-open-order="AURA Chrono S1 Ultra Bundle"
+              class="mt-8 w-full py-3.5 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-900/70 text-white hover:border-cyan-400 hover:bg-slate-800 transition-all"
+            >
+              Order Ultra Bundle — $529
+            </button>
+          </div>
+        </div>
+
+        <!-- Strong Bottom Call-To-Action Banner -->
+        <div class="mt-16 rounded-3xl border border-cyan-400/30 bg-gradient-to-r from-cyan-500/15 via-blue-600/15 to-slate-900/80 p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 reveal">
+          <div class="max-w-xl">
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              Ready to upgrade your daily telemetry?
+            </h3>
+            <p class="text-slate-300 mt-2 text-sm sm:text-base">
+              Order today for priority Batch-04 dispatch, free 2-day courier delivery, and a 30-day unconditional trial.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-open-order="AURA Chrono S1 Titanium Pro"
+            class="shrink-0 px-8 py-4 rounded-full text-base btn-primary-glow inline-flex items-center gap-2.5"
+          >
+            Reserve Your AURA Chrono S1
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       7. FOOTER (Contact Info, Social Media Links, Copyright)
+       ====================================================================== -->
+  <footer id="contact" class="border-t border-slate-800/80 bg-slate-950 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="footer-grid pb-12 border-b border-slate-800/80">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <a href="#hero" class="inline-flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center">
+              <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <circle cx="12" cy="12" r="7" />
+                <polyline points="12 9 12 12 14.5 13.5" />
+              </svg>
+            </span>
+            <span class="font-display text-lg font-bold text-white">AURA Labs</span>
+          </a>
+          <p class="text-sm text-slate-400 max-w-xs leading-relaxed">
+            Designing durable biometric wearables that respect your battery, your focus, and your privacy.
+          </p>
+        </div>
+
+        <!-- Product Links -->
+        <div>
+          <h4 class="font-display text-sm font-semibold uppercase tracking-wider text-white mb-4">Product</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#features" class="hover:text-cyan-400 transition-colors">Features</a></li>
+            <li><a href="#benefits" class="hover:text-cyan-400 transition-colors">Benefits &amp; Finishes</a></li>
+            <li><a href="#reviews" class="hover:text-cyan-400 transition-colors">Customer Reviews</a></li>
+            <li><a href="#pricing" class="hover:text-cyan-400 transition-colors">Editions &amp; Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Information -->
+        <div>
+          <h4 class="font-display text-sm font-semibold uppercase tracking-wider text-white mb-4">Contact</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li>
+              <a href="mailto:support@auralabs.io" class="hover:text-cyan-400 transition-colors">
+                support@auralabs.io
+              </a>
+            </li>
+            <li>
+              <a href="tel:+18005550194" class="hover:text-cyan-400 transition-colors">
+                +1 (800) 555-0194
+              </a>
+            </li>
+            <li class="text-slate-500">
+              420 Innovation Way, Suite 300<br />
+              San Francisco, CA 94107
+            </li>
+          </ul>
+        </div>
+
+        <!-- Social Media Links -->
+        <div>
+          <h4 class="font-display text-sm font-semibold uppercase tracking-wider text-white mb-4">Follow Us</h4>
+          <p class="text-sm text-slate-400 mb-4">Join our athlete &amp; hardware community.</p>
+          <div class="flex items-center gap-3">
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="AURA Labs on X" class="w-10 h-10 rounded-xl border border-slate-800 bg-slate-900/70 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50 transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="AURA Labs on Instagram" class="w-10 h-10 rounded-xl border border-slate-800 bg-slate-900/70 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="AURA Labs on LinkedIn" class="w-10 h-10 rounded-xl border border-slate-800 bg-slate-900/70 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50 transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6.94 5a2 2 0 11-4-.002 2 2 0 014 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="AURA Labs on GitHub" class="w-10 h-10 rounded-xl border border-slate-800 bg-slate-900/70 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50 transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 015.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright Bar (Flexbox) -->
+      <div class="pt-8 footer-bottom-flex text-xs text-slate-500">
+        <p>&copy; 2026 AURA Labs Inc. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#hero" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+          <a href="#hero" class="hover:text-slate-300 transition-colors">Warranty Terms</a>
+          <a href="#hero" class="hover:text-slate-300 transition-colors">Back to Top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       INTERACTIVE PRE-ORDER / BUY NOW MODAL
+       ====================================================================== -->
+  <div
+    id="order-modal"
+    class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="w-full max-w-md rounded-3xl border border-slate-700/80 bg-slate-900 p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        data-close-modal
+        aria-label="Close modal"
+        class="absolute top-5 right-5 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Order Form View -->
+      <div id="order-form-view">
+        <p class="font-mono-spec text-xs uppercase tracking-wider text-cyan-400">Batch-04 Reservation</p>
+        <h3 id="modal-title" class="font-display text-2xl font-bold text-white mt-1">Reserve AURA Chrono S1</h3>
+        <p class="text-sm text-slate-400 mt-1">Free express shipping &amp; 30-day risk-free trial.</p>
+
+        <form id="order-form" class="mt-6 space-y-4">
+          <div>
+            <label for="modal-edition-select" class="block text-xs font-medium text-slate-300 mb-1.5">Select Edition</label>
+            <select
+              id="modal-edition-select"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400"
+            >
+              <option value="AURA Chrono S1 Standard">AURA Chrono S1 Standard — $349</option>
+              <option value="AURA Chrono S1 Titanium Pro" selected>AURA Chrono S1 Titanium Pro — $449</option>
+              <option value="AURA Chrono S1 Ultra Bundle">AURA Chrono S1 Ultra Bundle — $529</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="order-name" class="block text-xs font-medium text-slate-300 mb-1.5">Full Name</label>
+            <input
+              id="order-name"
+              type="text"
+              required
+              placeholder="Alex Rivera"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+            />
+          </div>
+
+          <div>
+            <label for="order-email" class="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
+            <input
+              id="order-email"
+              type="email"
+              required
+              placeholder="alex@example.com"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+            />
+          </div>
+
+          <div class="pt-2 flex items-center justify-between text-sm">
+            <span class="text-slate-400">Total Due at Dispatch</span>
+            <span id="modal-price-display" class="font-display text-xl font-bold text-cyan-400">$449</span>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl text-sm btn-primary-glow">
+            Confirm Reservation
+          </button>
+        </form>
+      </div>
+
+      <!-- Success View -->
+      <div id="order-success-view" class="hidden text-center py-6 space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="font-display text-2xl font-bold text-white">Reservation Confirmed!</h3>
+        <p class="text-sm text-slate-300">
+          Your spot for <strong id="confirmed-edition-name" class="text-cyan-400">AURA Chrono S1 Titanium Pro</strong> is reserved. Check your inbox for dispatch updates.
+        </p>
+        <button
+          type="button"
+          data-close-modal
+          class="px-6 py-2.5 rounded-xl text-sm font-semibold border border-slate-700 bg-slate-800 text-white hover:border-cyan-400 transition-colors"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Interactive JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
